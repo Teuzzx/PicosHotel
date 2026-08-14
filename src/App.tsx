@@ -447,6 +447,18 @@ function Hospedagem() {
   const [active, setActive] = useState(0)
   const [modalSuite, setModalSuite] = useState<typeof SUITES[0] | null>(null)
 
+  useEffect(() => {
+    document.body.style.overflow = modalSuite ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [modalSuite])
+
+  useEffect(() => {
+    if (!modalSuite) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setModalSuite(null) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [modalSuite])
+
   return (
     <section id="hospedagem" className="relative" style={{ background: '#090806', padding: '120px 0' }}>
       <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -555,27 +567,28 @@ function Hospedagem() {
       {/* Suite modal */}
       {modalSuite && (
         <div
-          className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
           style={{ background: 'rgba(9,8,6,0.9)', backdropFilter: 'blur(12px)' }}
           onClick={() => setModalSuite(null)}
         >
           <div
-            className="relative w-full max-w-3xl overflow-hidden"
-            style={{ background: '#131008', border: '1px solid #2a2218', maxHeight: '90vh' }}
+            className="relative w-full max-w-3xl overflow-y-auto"
+            style={{ background: '#131008', border: '1px solid #2a2218', maxHeight: '92vh', overscrollBehavior: 'contain' }}
             onClick={e => e.stopPropagation()}
           >
-            <div className="relative" style={{ height: 300 }}>
+            <div className="relative" style={{ height: 'clamp(180px, 32vh, 300px)' }}>
               <img src={modalSuite.image} alt={modalSuite.name} className="w-full h-full object-cover" />
               <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(19,16,8,1) 0%, transparent 60%)' }} />
               <button
                 onClick={() => setModalSuite(null)}
-                className="absolute top-4 right-4"
-                style={{ color: '#8c7f68', fontSize: '1.5rem', background: 'rgba(9,8,6,0.6)', width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #2a2218' }}
+                aria-label="Fechar"
+                className="absolute top-4 right-4 z-10"
+                style={{ color: '#f0ead8', fontSize: '1.5rem', background: 'rgba(9,8,6,0.6)', width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #2a2218', cursor: 'pointer' }}
               >
                 ×
               </button>
             </div>
-            <div className="p-8">
+            <div className="p-6 md:p-8">
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.55rem', letterSpacing: '0.3em', color: '#c9a96e', textTransform: 'uppercase', fontWeight: 500 }}>Picos Hotel</p>
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '2.2rem', fontWeight: 300, color: '#f0ead8', marginTop: 4 }}>{modalSuite.name}</h3>
               <p style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', color: '#c9a96e', fontSize: '1.1rem', marginTop: 4 }}>{modalSuite.tagline}</p>
@@ -1152,6 +1165,9 @@ function Footer() {
           </p>
           <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.6rem', color: '#3d3528', letterSpacing: '0.1em' }}>
             Picos · Piauí · Brasil
+          </p>
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.6rem', color: '#3d3528', letterSpacing: '0.1em' }}>
+            Desenvolvido por <span style={{ color: '#c9a96e', fontWeight: 600, letterSpacing: '0.15em' }}>NORION</span>
           </p>
         </div>
       </div>
