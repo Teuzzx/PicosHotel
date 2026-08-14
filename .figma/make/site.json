@@ -1,0 +1,10 @@
+{
+  "description": "Simplifies complex requests into clear, concise descriptions to enhance communication and improve content clarity for professionals and creators.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
