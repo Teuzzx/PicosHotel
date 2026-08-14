@@ -179,6 +179,11 @@ function Navbar() {
     return () => window.removeEventListener('scroll', h)
   }, [])
 
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [menuOpen])
+
   const links = [
     { label: 'Hospedagem', href: '#hospedagem' },
     { label: 'Experiência', href: '#experiencia' },
@@ -247,7 +252,7 @@ function Navbar() {
 
       {/* Mobile fullscreen menu */}
       <div
-        className="fixed inset-0 z-40 flex flex-col items-center justify-center md:hidden transition-all duration-500"
+        className="fixed inset-0 z-40 flex flex-col items-center justify-center md:hidden overflow-y-auto transition-all duration-500"
         style={{
           background: '#090806',
           opacity: menuOpen ? 1 : 0,
@@ -298,7 +303,7 @@ function Hero() {
   }, [])
 
   return (
-    <section className="relative w-full h-screen overflow-hidden grain" style={{ background: '#090806' }}>
+    <section className="relative w-full h-screen overflow-hidden grain" style={{ background: '#090806', height: '100svh' }}>
       <img
         ref={imgRef}
         src={IMG.hero}
@@ -382,7 +387,7 @@ function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 right-8 md:right-16 z-10 flex flex-col items-center gap-2" style={{ opacity: loaded ? 0.6 : 0, transition: 'opacity 1s ease 2s' }}>
+      <div className="absolute bottom-8 right-8 md:right-16 z-10 hidden sm:flex flex-col items-center gap-2" style={{ opacity: loaded ? 0.6 : 0, transition: 'opacity 1s ease 2s' }}>
         <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.55rem', letterSpacing: '0.3em', color: '#8c7f68', textTransform: 'uppercase', writingMode: 'vertical-rl' }}>
           Scroll
         </span>
@@ -428,7 +433,7 @@ function Pausa() {
           >
             O Picos Hotel é a referência em hospitalidade no coração do Piauí. Localizado na Av. Senador Helvídio Nunes, no bairro Boa Sorte, oferece estrutura completa para hóspedes em viagem de negócios, lazer ou celebração.
           </p>
-          <div className="reveal reveal-delay-3 flex gap-10 mt-8">
+          <div className="reveal reveal-delay-3 flex gap-6 sm:gap-10 mt-8">
             {[['4,3★', 'no Google'], ['1.000+', 'avaliações'], ['Picos', 'Piauí · Brasil']].map(([num, label]) => (
               <div key={num}>
                 <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', fontWeight: 300, color: '#c9a96e', lineHeight: 1 }}>{num}</p>
@@ -543,7 +548,7 @@ function Hospedagem() {
         </div>
 
         {/* Mobile: horizontal scroll */}
-        <div className="md:hidden flex gap-4 overflow-x-auto pb-4" style={{ scrollSnapType: 'x mandatory' }}>
+        <div className="md:hidden flex gap-4 overflow-x-auto no-scrollbar pb-4" style={{ scrollSnapType: 'x proximity', scrollPaddingLeft: '24px' }}>
           {SUITES.map(s => (
             <div
               key={s.id}
@@ -747,9 +752,9 @@ function Celebracoes() {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-0 items-stretch" style={{ minHeight: 500 }}>
+        <div className="grid md:grid-cols-2 gap-0 items-stretch md:min-h-[500px]">
           {/* Event list */}
-          <div className="flex flex-col justify-between border-r" style={{ borderColor: '#2a2218', paddingRight: '4rem' }}>
+          <div className="flex flex-col justify-between md:border-r md:pr-16" style={{ borderColor: '#2a2218' }}>
             <div>
               <p className="reveal" style={{ fontFamily: 'var(--font-sans)', fontWeight: 300, color: '#8c7f68', fontSize: '0.9rem', lineHeight: 1.8, marginBottom: 32 }}>
                 O Celebra PH é o espaço de eventos do Picos Hotel — estruturado para receber celebrações de todos os tipos com elegância e atenção a cada detalhe.
@@ -760,6 +765,7 @@ function Celebracoes() {
                   className="cursor-pointer"
                   style={{ padding: '18px 0', borderTop: '1px solid #2a2218', transition: 'padding-left 0.3s ease' }}
                   onMouseEnter={() => setActiveEvent(i)}
+                  onClick={() => setActiveEvent(i)}
                 >
                   <div className="flex items-center justify-between">
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 300, color: activeEvent === i ? '#f0ead8' : '#5a5040', transition: 'color 0.3s' }}>
@@ -767,7 +773,7 @@ function Celebracoes() {
                     </h3>
                     <span style={{ color: '#c9a96e', opacity: activeEvent === i ? 1 : 0, transition: 'opacity 0.3s', fontSize: '0.8rem' }}>→</span>
                   </div>
-                  <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.78rem', color: '#8c7f68', marginTop: 4, lineHeight: 1.6, maxHeight: activeEvent === i ? 60 : 0, overflow: 'hidden', opacity: activeEvent === i ? 1 : 0, transition: 'all 0.3s ease' }}>
+                  <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.78rem', color: '#8c7f68', marginTop: 4, lineHeight: 1.6, maxHeight: activeEvent === i ? '8rem' : 0, overflow: 'hidden', opacity: activeEvent === i ? 1 : 0, transition: 'all 0.3s ease' }}>
                     {ev.description}
                   </p>
                 </div>
@@ -843,7 +849,7 @@ function Reviews() {
           <div style={{ width: 1, height: 100, background: '#2a2218', flexShrink: 0 }} className="hidden md:block" />
 
           {/* Review carousel */}
-          <div className="flex-1 relative overflow-hidden" style={{ minHeight: 140 }}>
+          <div className="flex-1 relative overflow-hidden min-h-[260px] md:min-h-[180px]">
             <p className="reveal" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.6rem', fontWeight: 500, letterSpacing: '0.4em', color: '#c9a96e', textTransform: 'uppercase', marginBottom: 16 }}>
               Quem passou por aqui conta.
             </p>
@@ -978,10 +984,10 @@ function Reserva() {
           </h2>
 
           <div
-            className="reveal reveal-delay-3 p-8 md:p-10"
+            className="reveal reveal-delay-3 p-6 md:p-10"
             style={{ background: 'rgba(13,11,7,0.85)', backdropFilter: 'blur(20px)', border: '1px solid rgba(201,169,110,0.15)' }}
           >
-            <div className="grid grid-cols-2 gap-4 mb-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div>
                 <label style={{ fontFamily: 'var(--font-sans)', fontSize: '0.55rem', letterSpacing: '0.25em', color: '#c9a96e', textTransform: 'uppercase', display: 'block', marginBottom: 8 }}>Check-in</label>
                 <input
@@ -1001,7 +1007,7 @@ function Reserva() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
               <div>
                 <label style={{ fontFamily: 'var(--font-sans)', fontSize: '0.55rem', letterSpacing: '0.25em', color: '#c9a96e', textTransform: 'uppercase', display: 'block', marginBottom: 8 }}>Hóspedes</label>
                 <select
@@ -1050,7 +1056,7 @@ function CTAFinal() {
   useParallax(ref, 0.3)
 
   return (
-    <section ref={ref} className="relative overflow-hidden grain" style={{ height: '70vh', minHeight: 500 }}>
+    <section ref={ref} className="relative overflow-hidden grain" style={{ height: '70svh', minHeight: 500 }}>
       <img
         src={IMG.lobby}
         alt="Picos Hotel"

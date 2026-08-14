@@ -35,11 +35,15 @@ body {
   color: #f0ead8;
   overflow-x: hidden;
   cursor: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (max-width: 768px) {
   body {
     cursor: auto;
+  }
+  input, select, textarea {
+    font-size: 16px !important;
   }
 }
 
@@ -93,6 +97,10 @@ body {
   opacity: 0;
   transition: opacity 0.2s ease;
 }
+
+/* Hide scrollbars on horizontal scrollers */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 
 /* Reveal animations */
 .reveal {
