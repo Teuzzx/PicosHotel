@@ -1167,7 +1167,7 @@ function Footer() {
             Picos · Piauí · Brasil
           </p>
           <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.6rem', color: '#3d3528', letterSpacing: '0.1em' }}>
-            Desenvolvido por <span style={{ color: '#c9a96e', fontWeight: 600, letterSpacing: '0.15em' }}>NORION</span>
+            Desenvolvido por <a href="https://noriondev.vercel.app/" target="_blank" rel="noopener noreferrer" style={{ color: '#c9a96e', fontWeight: 600, letterSpacing: '0.15em', textDecoration: 'none', transition: 'color 0.2s' }} onMouseEnter={e => (e.currentTarget.style.color = '#e8c97a')} onMouseLeave={e => (e.currentTarget.style.color = '#c9a96e')}>NORION</a>
           </p>
         </div>
       </div>
